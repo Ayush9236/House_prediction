@@ -1,0 +1,14 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY stream.py .
+COPY best_model.pkl .
+COPY house_prices* .
+
+EXPOSE 8501
+
+CMD ["streamlit", "run", "stream.py", "--server.port=8501", "--server.address=0.0.0.0"]

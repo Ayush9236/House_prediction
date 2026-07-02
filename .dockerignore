@@ -1,0 +1,8 @@
+__pycache__
+.venv
+.git
+*.pyc
+.DS_Store
+Anant(photo).jpeg
+Anant(signature).jpeg
+.gitignore

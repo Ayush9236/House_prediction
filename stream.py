@@ -1,5 +1,6 @@
 import requests
 import streamlit as st
+import os
 
 
 st.title("House Price Prediction")
@@ -23,7 +24,8 @@ if st.button("Predict"):
     }
 
     try:
-        response = requests.post("http://127.0.0.1:8000/predict", json=payload, timeout=10)
+        api_url = os.getenv("API_URL", "http://127.0.0.1:8000")
+        response = requests.post(f"{api_url}/predict", json=payload, timeout=10)
         if response.status_code == 200:
             predicted_price = response.json().get("predicted_price")
             st.success(f"Predicted price: {predicted_price:,.2f}")
